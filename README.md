@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/futurefarer/defect-inspect-hmi/actions/workflows/ci.yml/badge.svg)
 
-> 目标：用约 70 行代码走通「读图 → 灰度 → 二值化」这条工业视觉最基础的链路。
+> 目标：用一个小程序走通「读图 → 灰度 → 二值化」这条工业视觉最基础的链路。
 
 ## 一、前置条件
 

@@ -6,6 +6,9 @@
 //   cmake .. && make -j
 //   ./hello_vision              # 使用内置合成图
 //   ./hello_vision 图片路径      # 使用真实图片
+//   ./hello_vision --no-gui
+//   ./hello_vision --no-gui --threshold 210
+//   ./hello_vision --help
 
 #include <opencv2/opencv.hpp>
 
@@ -145,7 +148,7 @@ int main(int argc, char** argv) {
     std::cout << "已保存: out/gray.png, out/binary.png\n";
 
     // 5. 显示窗口（需要图形界面；没有界面时只保存文件）
-    if(!options.noGui) {
+    if (!options.noGui) {
         try {
             cv::imshow("v0.1 原图", image);
             cv::imshow("v0.1 灰度", gray);
