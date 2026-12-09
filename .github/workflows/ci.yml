@@ -24,3 +24,10 @@ jobs:
 
       - name: Build
         run: cmake --build build -j"$(nproc)"
+        
+      - name: Smoke test (headless)
+        run: |
+          cd build
+          ./hello_vision --no-gui
+          test -f out/gray.png
+          test -f out/binary.png

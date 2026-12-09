@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/futurefarer/defect-inspect-hmi/actions/workflows/ci.yml/badge.svg)
 
-> 目标：用约 70 行代码走通「读图 → 灰度 → 二值化」这条工业视觉最基础的链路。
+> 目标：用一个小程序走通「读图 → 灰度 → 二值化」这条工业视觉最基础的链路。
 
 ## 一、前置条件
 
@@ -18,16 +18,27 @@ sudo apt install -y build-essential cmake libopencv-dev
 mkdir -p build
 cd build
 cmake ..
-make -j
+cmake --build . -j
 
-./hello_vision              # 用内置合成图
-./hello_vision 你的图片.jpg  # 用真实图片
+./hello_vision                          # 内置合成图 + 显示窗口
+./hello_vision --no-gui                 # 无界面，仅保存结果
+./hello_vision 图片.jpg --no-gui         # 使用真实图片
+./hello_vision --no-gui --threshold 210 # 自定义阈值
+./hello_vision --help                   # 查看帮助
 ```
+
+退出码：
+
+| 退出码 | 含义 |
+|---|---|
+| 0 | 成功 |
+| 1 | 图片读取或保存失败 |
+| 2 | 参数错误 |
 
 ## 三、预期结果
 
-1. 终端输出图片尺寸、通道数、缺陷像素占比；
-2. 弹出三个窗口：原图、灰度图、二值化图（按任意键关闭）；
+1. 终端输出图片尺寸、通道数、阈值、缺陷像素占比；
+2. 默认模式弹出三个窗口（按任意键关闭）；`--no-gui` 模式不弹窗；
 3. 当前目录下生成 `out/gray.png` 和 `out/binary.png`。
 
 ## 四、逐行理解清单（必须能讲清）
@@ -45,10 +56,15 @@ make -j
 ## 五、三个动手实验（做完才算 L2）
 
 ### 实验 1：改阈值
-把 `thresholdValue` 分别改成 `60`、`200`，重新编译运行：
+用命令行参数运行：
 
-- 二值化图有什么变化？
-- 浅灰色方块（亮度约 200）在哪个阈值下被检测到？为什么？
+```bash
+./hello_vision --no-gui --threshold 60
+./hello_vision --no-gui --threshold 210
+```
+
+- 阈值 60 和 128 的结果为什么相同？（提示：合成图只有 30、200、235 三种灰度）
+- 阈值 210 时，浅灰方块被检测到了吗？缺陷占比变化多少？
 - 记录：现象 → 原因 → 结论。
 
 ### 实验 2：换模式
