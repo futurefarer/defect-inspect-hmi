@@ -21,8 +21,3 @@ M1a 引入 Qt 后，`makeSyntheticImage` 同时出现在命令行程序 `hello_v
 
 - 正面：消除重复；两个程序共享同一份视觉逻辑；为测试和插件化打基础。
 - 负面：构建多一个库目标；需要维护清晰的依赖边界。
-提交：
-
-
-git add CMakeLists.txt src/vision src/main.cpp src/ui/main_window.cpp docs/adr/0002-extract-vision-core.md
-git commit -m "refactor: extract synthetic image into vision_core library"
