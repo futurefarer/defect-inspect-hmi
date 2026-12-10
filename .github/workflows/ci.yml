@@ -17,14 +17,23 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake libopencv-dev qt6-base-dev qt6-base-dev-tools
+          sudo apt-get install -y build-essential cmake libopencv-dev \
+            qt6-base-dev qt6-base-dev-tools \
+            libxkbcommon-dev libxkbcommon-x11-dev \
+            libvulkan-dev libpcre2-dev zlib1g-dev \
+            libegl1-mesa-dev libgl1-mesa-dev
+
+      - name: Verify Qt6
+        run: |
+          cmake --version
+          ls /usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6Config.cmake
 
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
         run: cmake --build build -j"$(nproc)"
-        
+
       - name: Smoke test (headless)
         run: |
           cd build
